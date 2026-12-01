@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Colors come from shared/design/tokens.json and are written onto :root at runtime
+ * by src/theme/palette.ts (applyTheme). Values below are only the first-paint defaults
+ * (Ocean palette, light mode).
+ */
+:root {
+  --background: #f5f7fb;
+  --card: #ffffff;
+  --muted: #eef2f7;
+  --border: #e4e9f1;
+  --input: #e4e9f1;
+  --foreground: #0f1b2d;
+  --card-foreground: #0f1b2d;
+  --muted-foreground: #64748b;
+  --primary: #1f4e79;
+  --accent: #2e86c1;
+  --ring: #2e86c1;
+  --brand-1: #2e86c1;
+  --brand-2: #1f4e79;
+  --brand-3: #0f1e33;
+  --sidebar: #0f1e33;
+
+  --status-present: #16a34a;
+  --status-late: #f59e0b;
+  --status-absent: #e5484d;
+  --status-leave: #0ea5e9;
+  --status-halfDay: #eab308;
+  --status-holiday: #8b5cf6;
+  --status-weekend: #94a3b8;
+  --status-wfh: #14b8a6;
+
+  /* derived */
+  --primary-foreground: #ffffff;
+  --accent-foreground: #ffffff;
+  --secondary: color-mix(in oklab, var(--accent) 12%, var(--card));
+  --secondary-foreground: var(--primary);
+  --sidebar-foreground: #e8edf5;
+  --sidebar-muted: color-mix(in oklab, #ffffff 58%, var(--sidebar));
+  --sidebar-active: color-mix(in oklab, #ffffff 9%, var(--sidebar));
+
+  --radius: 0.85rem;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --color-success: var(--status-present);
+  --color-warning: var(--status-late);
+  --color-danger: var(--status-absent);
+  --color-info: var(--status-leave);
+  --color-holiday: var(--status-holiday);
+  --color-wfh: var(--status-wfh);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blob: blob 14s ease-in-out infinite;
+  --animate-shine: shine 2.4s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(40px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-30px, 25px) scale(0.92);
+    }
+  }
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background font-sans text-foreground transition-colors duration-300;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+}
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, var(--brand-1), var(--accent), var(--brand-1));
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+@utility glass {
+  background: color-mix(in oklab, #ffffff 12%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in oklab, #ffffff 22%, transparent);
+}
